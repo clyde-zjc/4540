@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+
+<!-- ╔══════════════════════════════════════════╗
+     ║   PWA — iOS Standalone                  ║
+     ╚══════════════════════════════════════════╝ -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="4540">
+
+<!-- ╔══════════════════════════════════════════╗
+     ║   PWA — Android / Chrome                ║
+     ╚══════════════════════════════════════════╝ -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="4540">
+<meta name="theme-color" content="#060809">
+
+<!-- PWA Icon: deep-sea dark base, copper 4540 serif logotype -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA2MDgwOSIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI4MCIgZmlsbD0iIzBiMGYxMSIvPjxsaW5lIHgxPSI2NCIgeTE9IjI1NiIgeDI9IjQ0OCIgeTI9IjI1NiIgc3Ryb2tlPSIjMmEyMDEyIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjY0IiB5PSIyMjAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEzNiIgZmlsbD0iI2I4ODMzMCIgbGV0dGVyLXNwYWNpbmc9Ii04Ij40NTwvdGV4dD48dGV4dCB4PSI2NCIgeT0iMzc2IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMzYiIGZpbGw9IiM2YTQyMTAiIGxldHRlci1zcGFjaW5nPSItOCI+NDA8L3RleHQ+PGNpcmNsZSBjeD0iNDM0IiBjeT0iODIiIHI9IjE2IiBmaWxsPSIjYjg4MzMwIiBvcGFjaXR5PSIwLjciLz48L3N2Zz4=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA2MDgwOSIvPjxyZWN0IHg9IjQwIiB5PSI0MCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSI0MzIiIHJ4PSI4MCIgZmlsbD0iIzBiMGYxMSIvPjx0ZXh0IHg9IjY0IiB5PSIyMjAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEzNiIgZmlsbD0iI2I4ODMzMCI+NDU8L3RleHQ+PHRleHQgeD0iNjQiIHk9IjM3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iMTM2IiBmaWxsPSIjNmE0MjEwIj40MDwvdGV4dD48L3N2Zz4=">
+
+<title>4540 · 电商进化模型</title>
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM
+   美学方向：深夜航海日志 · Deep-Sea Logbook
+   主色：深海炭黑 × 铜金 × 古铜锈绿
+   字体格调：Serif 标题 + 系统等宽 数字
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* ── Depth palette ── */
+  --abyss:    #060809;
+  --deep-1:   #0b0f11;
+  --deep-2:   #111518;
+  --deep-3:   #181e22;
+  --deep-4:   #1f272d;
+  --deep-5:   #263038;
+
+  /* ── Copper accent ── */
+  --copper:     #b88330;
+  --copper-hi:  #d4a044;
+  --copper-lo:  #6a4210;
+  --copper-dim: #3a2408;
+  --copper-glow:rgba(184,131,48,0.18);
+
+  /* ── Verdigris (patina green) ── */
+  --verdi:     #3d7a6e;
+  --verdi-hi:  #56a898;
+  --verdi-lo:  #1e4038;
+  --verdi-dim: #122820;
+
+  /* ── Ember (warning) ── */
+  --ember:     #c85c3a;
+  --ember-lo:  #5a1e0a;
+  --ember-dim: rgba(200,92,58,0.12);
+
+  /* ── Text ── */
+  --t-bright:  #e2ddd4;
+  --t-mid:     #8a8078;
+  --t-dim:     #4a4540;
+  --t-ghost:   #2a2824;
+
+  /* ── Borders ── */
+  --b-hair:    #1e2428;
+  --b-line:    #252d34;
+  --b-accent:  #2e3d30;
+  --b-copper:  #3d2e14;
+
+  /* ── Geometry ── */
+  --r-xs: 3px;
+  --r-sm: 7px;
+  --r-md: 11px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  /* ── Safe areas ── */
+  --sat: env(safe-area-inset-top,    0px);
+  --sab: env(safe-area-inset-bottom, 20px);
+  --sal: env(safe-area-inset-left,   0px);
+  --sar: env(safe-area-inset-right,  0px);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html {
+  height:100%;
+  background: var(--abyss);
+  overscroll-behavior: none;
+}
+body {
+  min-height:100%;
+  background: var(--abyss);
+  color: var(--t-bright);
+  font-family: 'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+  padding-top: var(--sat);
+}
+* { touch-action:manipulation; }
+button { -webkit-tap-highlight-color:transparent; user-select:none; }
+textarea, input { -webkit-user-select:text; user-select:text; }
+
+/* ── Paper grain overlay ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TABS — top-level navigation
+   ═══════════════════════════════════════════════════════ */
+.app-wrap {
+  position:relative; z-index:1;
+  max-width:560px; margin:0 auto;
+  padding-bottom: calc(82px + var(--sab));
+}
+
+/* ─── Header ─── */
+.top-bar {
+  position:sticky; top:0; z-index:300;
+  background:rgba(6,8,9,0.96);
+  backdrop-filter:blur(20px) saturate(1.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  border-bottom:1px solid var(--b-line);
+  padding:10px 14px 8px;
+}
+.top-row1 {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:9px;
+}
+.logotype {
+  display:flex; align-items:baseline; gap:7px;
+}
+.logo-num {
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:26px; font-weight:900;
+  letter-spacing:-0.05em;
+  color: var(--copper-hi);
+  text-shadow:0 0 28px rgba(212,160,68,0.35);
+  line-height:1;
+}
+.logo-rule {
+  width:1px; height:18px;
+  background:var(--b-copper);
+  flex-shrink:0;
+}
+.logo-tagline {
+  font-size:11px; color:var(--t-dim);
+  letter-spacing:0.1em; font-weight:600;
+  line-height:1.3;
+}
+.top-meta {
+  display:flex; flex-direction:column; align-items:flex-end; gap:3px;
+}
+.top-date {
+  font-size:12px; color:var(--t-mid);
+  letter-spacing:0.05em; font-variant-numeric:tabular-nums;
+  font-family:'SF Mono','Menlo','Courier New',monospace;
+}
+.save-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:10px; color:var(--t-dim);
+  padding:2px 8px; border-radius:10px;
+  border:1px solid var(--b-hair);
+  transition:all 0.3s;
+  letter-spacing:0.04em;
+}
+.save-chip .dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
+.save-chip.saving { color:var(--copper); border-color:var(--copper-dim); }
+.save-chip.saved  { color:var(--verdi-hi); border-color:var(--verdi-lo); }
+.save-chip.saving .dot { animation:pip 0.7s ease infinite; }
+@keyframes pip { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* Tab bar */
+.tab-row {
+  display:flex; gap:6px;
+}
+.tab-btn {
+  flex:1; height:34px;
+  background:transparent;
+  border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--t-dim); letter-spacing:0.04em; cursor:pointer;
+  transition:all 0.2s;
+}
+.tab-btn.active {
+  background:var(--deep-4);
+  border-color:var(--b-copper);
+  color:var(--copper-hi);
+}
+
+/* ═══════════════════════════════════════════════════════
+   TIMER
+   ═══════════════════════════════════════════════════════ */
+.timer-card {
+  margin:14px 14px 0;
+  background:var(--deep-1);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  box-shadow:0 6px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+.timer-body { padding:18px 18px 16px; }
+.timer-center { text-align:center; position:relative; margin-bottom:14px; }
+
+/* SVG ring */
+.ring-svg { display:block; margin:0 auto 0; transform:rotate(-90deg); overflow:visible; }
+.ring-track { stroke:var(--deep-4); }
+.ring-fill {
+  stroke:var(--copper);
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s linear, stroke 0.4s;
+  filter:drop-shadow(0 0 4px rgba(184,131,48,0.4));
+}
+.ring-fill.warn { stroke:var(--ember); filter:drop-shadow(0 0 6px rgba(200,92,58,0.5)); }
+
+.timer-overlay {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-53%);
+  text-align:center;
+}
+.t-digits {
+  font-family:'SF Mono','Menlo','Courier New',monospace;
+  font-size:54px; font-weight:800;
+  letter-spacing:0.02em; line-height:1;
+  color:var(--copper-hi);
+  font-variant-numeric:tabular-nums;
+  transition:color 0.4s;
+  text-shadow:0 0 36px rgba(212,160,68,0.2);
+}
+.t-digits.warn {
+  color:var(--ember);
+  text-shadow:0 0 36px rgba(200,92,58,0.45);
+  animation:breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.t-sub { font-size:10px; color:var(--t-ghost); letter-spacing:0.16em; text-transform:uppercase; margin-top:4px; font-weight:700; }
+
+.timer-btns { display:flex; gap:9px; }
+
+/* ═══════════════════════════════════════════════════════
+   BUTTON SYSTEM
+   ═══════════════════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:48px; padding:0 18px;
+  border:none; border-radius:var(--r-md);
+  font-family:inherit; font-size:14px; font-weight:700;
+  cursor:pointer; letter-spacing:0.03em;
+  transition:all 0.15s ease;
+  position:relative; overflow:hidden;
+}
+.btn::after {
+  content:''; position:absolute; inset:0;
+  background:rgba(255,255,255,0);
+  transition:background 0.15s;
+}
+.btn:active::after { background:rgba(255,255,255,0.06); }
+.btn:active { transform:scale(0.972); }
+.btn-w { width:100%; }
+
+/* Copper primary */
+.btn-copper {
+  background:linear-gradient(135deg, #8a5e18 0%, var(--copper-hi) 50%, #8a5e18 100%);
+  background-size:200% 100%;
+  color:#1a0e00;
+  box-shadow:0 3px 18px rgba(184,131,48,0.35);
+  animation:shim 5s linear infinite;
+}
+@keyframes shim { 0%{background-position:200% center} 100%{background-position:-200% center} }
+.btn-copper:active { box-shadow:0 1px 6px rgba(184,131,48,0.2); }
+
+/* Verdi secondary */
+.btn-verdi {
+  background:linear-gradient(135deg, var(--verdi-lo), var(--verdi));
+  color:#021a14;
+  box-shadow:0 3px 14px rgba(61,122,110,0.3);
+}
+
+/* Ghost */
+.btn-ghost {
+  background:transparent; color:var(--t-mid);
+  border:1px solid var(--b-line);
+}
+.btn-ghost:active { background:var(--deep-3); }
+
+/* Danger ghost */
+.btn-dng {
+  background:transparent; color:var(--ember);
+  border:1px solid var(--ember-lo);
+}
+.btn-dng:active { background:var(--ember-dim); }
+
+/* Muted */
+.btn-muted {
+  background:var(--deep-3); color:var(--t-mid);
+  border:1px solid var(--b-line);
+}
+.btn-muted:active { background:var(--deep-4); }
+
+/* Small */
+.btn-sm { min-height:38px; padding:0 13px; font-size:13px; }
+
+/* ═══════════════════════════════════════════════════════
+   SECTION: TODAY (write / demo)
+   ═══════════════════════════════════════════════════════ */
+.section-today { }
+
+/* Mode toggle strip */
+.mode-strip {
+  display:flex; gap:5px; padding:12px 14px 0;
+}
+.mode-pill {
+  flex:1; height:36px;
+  background:var(--deep-2);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--t-dim); cursor:pointer; transition:all 0.2s;
+  letter-spacing:0.04em;
+}
+.mode-pill.on {
+  background:var(--deep-4);
+  border-color:var(--b-copper);
+  color:var(--copper-hi);
+}
+
+/* Cards stack */
+.cards { margin:12px 14px 0; display:flex; flex-direction:column; gap:11px; }
+
+/* Individual quadrant card */
+.qcard {
+  background:var(--deep-1);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:0 3px 22px rgba(0,0,0,0.45);
+}
+.qcard::before { content:''; display:block; height:2px; background:var(--qc, var(--copper)); }
+.qcard-q1 { --qc: var(--copper-hi); }
+.qcard-q2 { --qc: #c8a840; }
+.qcard-q3 { --qc: var(--verdi-hi); }
+.qcard-q4 { --qc: #7ab4a8; }
+
+.qcard-head {
+  padding:12px 15px 10px;
+  border-bottom:1px solid var(--b-hair);
+  display:flex; align-items:center; gap:10px;
+}
+.qbadge {
+  font-size:10px; font-weight:900;
+  letter-spacing:0.1em;
+  padding:3px 8px; border-radius:var(--r-xs);
+  flex-shrink:0;
+}
+.qcard-q1 .qbadge { background:rgba(212,160,68,0.14); color:var(--copper-hi); }
+.qcard-q2 .qbadge { background:rgba(200,168,64,0.14); color:#c8a840; }
+.qcard-q3 .qbadge { background:rgba(86,168,152,0.12); color:var(--verdi-hi); }
+.qcard-q4 .qbadge { background:rgba(122,180,168,0.12); color:#7ab4a8; }
+
+.qcard-title { font-size:14px; font-weight:800; color:var(--t-bright); line-height:1.3; }
+.qcard-en    { font-size:10px; color:var(--t-ghost); letter-spacing:0.06em; margin-top:1px; }
+
+.qcard-body { padding:13px 15px; }
+
+/* Field */
+.fld { margin-bottom:12px; }
+.fld:last-child { margin-bottom:0; }
+.fld-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:12px; }
+.fld-row .fld { margin-bottom:0; }
+
+.flabel {
+  font-size:10px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--t-dim); margin-bottom:5px;
+  display:flex; align-items:center; gap:5px;
+}
+.flabel::before {
+  content:''; display:block; width:2px; height:11px;
+  border-radius:1px; background:var(--qc, var(--copper)); opacity:0.65;
+}
+
+textarea.fi, input.fi {
+  display:block; width:100%; min-height:48px;
+  background:var(--deep-2);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  color:var(--t-bright);
+  font-family:inherit; font-size:14px; line-height:1.6;
+  padding:9px 12px; resize:none;
+  -webkit-appearance:none; appearance:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+  caret-color:var(--copper-hi);
+}
+textarea.fi:focus, input.fi:focus {
+  outline:none;
+  border-color:var(--b-copper);
+  box-shadow:0 0 0 2px rgba(184,131,48,0.12);
+}
+.qcard-q3 textarea.fi:focus { border-color:var(--verdi-lo); box-shadow:0 0 0 2px rgba(61,122,110,0.12); }
+.qcard-q4 textarea.fi:focus { border-color:#1e4038;          box-shadow:0 0 0 2px rgba(122,180,168,0.1); }
+textarea.fi::placeholder, input.fi::placeholder { color:var(--t-ghost); font-size:13px; }
+
+.q4-checklist {
+  margin-top:9px;
+  background:rgba(122,180,168,0.04);
+  border:1px solid rgba(122,180,168,0.12);
+  border-radius:var(--r-sm);
+  padding:9px 12px;
+  font-size:11px; color:var(--t-dim); line-height:1.75;
+}
+.q4-checklist strong { color:#7ab4a8; font-weight:700; }
+
+/* ═══════════════════════════════════════════════════════
+   DEMO CARDS
+   ═══════════════════════════════════════════════════════ */
+.demo-wrap { margin:12px 14px 0; }
+.demo-label {
+  font-size:10px; font-weight:800; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--t-ghost);
+  margin-bottom:9px; padding:0 2px;
+}
+.dcard {
+  background:var(--deep-1);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-lg);
+  overflow:hidden; margin-bottom:10px;
+}
+.dcard::before { content:''; display:block; height:2px; background:var(--dc,var(--copper)); }
+.dc-q1{--dc:var(--copper-hi)} .dc-q2{--dc:#c8a840} .dc-q3{--dc:var(--verdi-hi)} .dc-q4{--dc:#7ab4a8}
+.dcard-head {
+  padding:10px 14px 8px;
+  border-bottom:1px solid var(--b-hair);
+  display:flex; align-items:center; gap:8px;
+}
+.dbadge {
+  font-size:9px; font-weight:900; letter-spacing:0.1em;
+  padding:2px 7px; border-radius:var(--r-xs);
+}
+.dc-q1 .dbadge{background:rgba(212,160,68,0.14);color:var(--copper-hi)}
+.dc-q2 .dbadge{background:rgba(200,168,64,0.14);color:#c8a840}
+.dc-q3 .dbadge{background:rgba(86,168,152,0.12);color:var(--verdi-hi)}
+.dc-q4 .dbadge{background:rgba(122,180,168,0.12);color:#7ab4a8}
+.dtitle { font-size:13px; font-weight:800; color:var(--t-bright); }
+.dcard-body { padding:10px 14px; }
+.drow { margin-bottom:6px; }
+.drow:last-child{margin-bottom:0}
+.dkey { font-size:10px; color:var(--t-dim); letter-spacing:0.08em; font-weight:700; text-transform:uppercase; margin-bottom:2px; }
+.dval { font-size:13px; color:var(--t-mid); line-height:1.55; }
+.dval strong { color:var(--t-bright); font-weight:600; }
+
+/* ═══════════════════════════════════════════════════════
+   ARCHIVE SECTION
+   ═══════════════════════════════════════════════════════ */
+.section-archive { padding:14px 14px 0; }
+
+.archive-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px;
+}
+.archive-title {
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:17px; font-weight:900;
+  color:var(--copper-hi); letter-spacing:0.02em;
+}
+.archive-count {
+  font-size:11px; color:var(--t-dim);
+  background:var(--deep-3);
+  border:1px solid var(--b-line);
+  padding:3px 10px; border-radius:10px;
+  font-weight:700; letter-spacing:0.05em;
+}
+
+.archive-empty {
+  text-align:center; padding:48px 20px;
+  color:var(--t-ghost);
+}
+.archive-empty .icon { font-size:42px; margin-bottom:10px; opacity:0.5; }
+.archive-empty p { font-size:13px; line-height:1.7; }
+
+/* Archive entry */
+.arc-entry {
+  background:var(--deep-1);
+  border:1px solid var(--b-line);
+  border-radius:var(--r-lg);
+  overflow:hidden; margin-bottom:10px;
+  box-shadow:0 2px 16px rgba(0,0,0,0.35);
+  transition:border-color 0.2s;
+}
+.arc-entry:has(.arc-body:not(.collapsed)) {
+  border-color:var(--b-copper);
+}
+
+.arc-entry-head {
+  display:flex; align-items:center;
+  padding:13px 14px;
+  cursor:pointer;
+  gap:11px;
+}
+.arc-entry-head:active { background:var(--deep-2); }
+
+.arc-date-block {
+  flex-shrink:0; text-align:center;
+  background:var(--deep-3);
+  border:1px solid var(--b-copper);
+  border-radius:var(--r-sm);
+  padding:5px 10px;
+  min-width:54px;
+}
+.arc-month { font-size:10px; color:var(--copper); letter-spacing:0.12em; font-weight:800; text-transform:uppercase; }
+.arc-day   { font-family:Georgia,serif; font-size:26px; font-weight:900; color:var(--copper-hi); line-height:1; }
+.arc-year  { font-size:10px; color:var(--t-ghost); letter-spacing:0.06em; }
+
+.arc-preview { flex:1; min-width:0; }
+.arc-preview-title {
+  font-size:13px; font-weight:700; color:var(--t-bright);
+  margin-bottom:3px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.arc-preview-snippet {
+  font-size:11px; color:var(--t-dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.arc-chevron {
+  flex-shrink:0; font-size:14px; color:var(--t-ghost);
+  transition:transform 0.25s;
+}
+.arc-entry:has(.arc-body:not(.collapsed)) .arc-chevron {
+  transform:rotate(180deg);
+  color:var(--copper);
+}
+
+/* Arc body (expandable) */
+.arc-body {
+  overflow:hidden;
+  max-height:0;
+  transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.arc-body.collapsed { max-height:0 !important; }
+.arc-body.expanded  { max-height:3000px; }
+
+.arc-content { border-top:1px solid var(--b-hair); }
+
+/* When in edit mode, show textarea fields */
+.arc-view-mode .arc-edit-field  { display:none; }
+.arc-view-mode .arc-view-field  { display:block; }
+.arc-edit-mode .arc-edit-field  { display:block; }
+.arc-edit-mode .arc-view-field  { display:none; }
+
+.arc-q-section {
+  padding:11px 14px 0;
+}
+.arc-q-section:last-of-type { padding-bottom:12px; }
+
+.arc-q-label {
+  font-size:10px; font-weight:900; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--copper); margin-bottom:8px;
+  display:flex; align-items:center; gap:7px;
+}
+.arc-q-label::before {
+  content:''; display:block; width:20px; height:1px;
+  background:var(--b-copper);
+}
+.arc-q-label::after {
+  content:''; flex:1; height:1px;
+  background:var(--b-hair);
+}
+
+.arc-field-group { margin-bottom:9px; }
+.arc-field-group:last-child { margin-bottom:0; }
+.arc-field-label {
+  font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--t-ghost); margin-bottom:4px;
+}
+.arc-field-val {
+  font-size:13px; color:var(--t-mid); line-height:1.6;
+  white-space:pre-wrap; word-break:break-word;
+  background:var(--deep-2);
+  border-radius:var(--r-sm);
+  padding:8px 11px;
+  border:1px solid var(--b-hair);
+  min-height:36px;
+}
+.arc-field-val:empty::before { content:'（未填写）'; color:var(--t-ghost); }
+textarea.arc-fi {
+  display:block; width:100%; min-height:60px;
+  background:var(--deep-2);
+  border:1px solid var(--b-copper);
+  border-radius:var(--r-sm);
+  color:var(--t-bright);
+  font-family:inherit; font-size:13px; line-height:1.6;
+  padding:8px 11px; resize:none;
+  -webkit-appearance:none; caret-color:var(--copper-hi);
+}
+textarea.arc-fi:focus { outline:none; border-color:var(--copper); box-shadow:0 0 0 2px rgba(184,131,48,0.12); }
+
+.arc-actions {
+  display:flex; gap:8px;
+  padding:10px 14px 13px;
+  border-top:1px solid var(--b-hair);
+}
+
+/* ═══════════════════════════════════════════════════════
+   BOTTOM BAR
+   ═══════════════════════════════════════════════════════ */
+.bottom-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:400;
+  background:rgba(6,8,9,0.97);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-top:1px solid var(--b-line);
+  padding:9px 14px calc(9px + var(--sab));
+}
+.bottom-inner { display:flex; gap:9px; }
+
+/* ═══════════════════════════════════════════════════════
+   SHEET MODAL
+   ═══════════════════════════════════════════════════════ */
+.sheet-bg {
+  position:fixed; inset:0; z-index:800;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  opacity:0; pointer-events:none;
+  transition:opacity 0.25s ease;
+  display:flex; align-items:flex-end;
+}
+.sheet-bg.open { opacity:1; pointer-events:all; }
+.sheet-panel {
+  width:100%; max-width:560px; margin:0 auto;
+  background:var(--deep-2);
+  border-top:1px solid var(--b-copper);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  padding:6px 16px calc(16px + var(--sab));
+  transform:translateY(100%);
+  transition:transform 0.32s cubic-bezier(0.32,0.72,0,1);
+  max-height:88vh; overflow-y:auto;
+}
+.sheet-bg.open .sheet-panel { transform:translateY(0); }
+.sheet-handle { width:36px; height:4px; background:var(--deep-5); border-radius:2px; margin:8px auto 14px; }
+.sheet-title { font-size:17px; font-weight:900; color:var(--t-bright); margin-bottom:5px; }
+.sheet-hint { font-size:13px; color:var(--t-mid); line-height:1.6; margin-bottom:13px; }
+.sheet-ta {
+  width:100%; min-height:260px;
+  background:var(--abyss);
+  border:1px solid var(--b-copper);
+  border-radius:var(--r-md);
+  color:var(--t-bright);
+  font-family:'SF Mono','Menlo','Courier New',monospace;
+  font-size:12px; line-height:1.8;
+  padding:12px; resize:none;
+  -webkit-appearance:none;
+}
+.sheet-ta:focus { outline:none; }
+.sheet-btns { display:flex; gap:9px; margin-top:12px; }
+
+/* ═══════════════════════════════════════════════════════
+   DIALOG (confirm)
+   ═══════════════════════════════════════════════════════ */
+.dialog-bg {
+  position:fixed; inset:0; z-index:900;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:0; pointer-events:none;
+  transition:opacity 0.2s;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+}
+.dialog-bg.open { opacity:1; pointer-events:all; }
+.dialog-box {
+  width:100%; max-width:310px;
+  background:var(--deep-2);
+  border:1px solid var(--b-copper);
+  border-radius:var(--r-xl);
+  padding:26px 20px 20px;
+  text-align:center;
+  transform:scale(0.86) translateY(12px);
+  transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+}
+.dialog-bg.open .dialog-box { transform:scale(1) translateY(0); }
+.dialog-icon { font-size:42px; margin-bottom:11px; }
+.dialog-title { font-size:17px; font-weight:900; color:var(--t-bright); margin-bottom:8px; }
+.dialog-msg { font-size:13px; color:var(--t-mid); line-height:1.65; margin-bottom:20px; }
+.dialog-btns { display:flex; gap:9px; }
+.dialog-btns .btn { flex:1; }
+
+/* ═══════════════════════════════════════════════════════
+   TOAST
+   ═══════════════════════════════════════════════════════ */
+.toast {
+  position:fixed;
+  top:calc(var(--sat) + 72px);
+  left:50%; z-index:1000;
+  transform:translateX(-50%) translateY(-8px);
+  background:var(--deep-3);
+  border:1px solid var(--b-copper);
+  border-radius:20px;
+  padding:9px 20px;
+  font-size:13px; color:var(--t-bright);
+  white-space:nowrap; max-width:88vw; text-align:center;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.22s, transform 0.22s;
+  box-shadow:0 5px 28px rgba(0,0,0,0.55);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.ok  { color:var(--verdi-hi); border-color:var(--verdi-lo); }
+.toast.err { color:var(--ember); border-color:var(--ember-lo); }
+
+/* ═══════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════ */
+.hidden { display:none !important; }
+.app-wrap { animation:fadeUp 0.4s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* section visibility */
+.section { display:none; }
+.section.active { display:block; }
+
+/* ═══════════════════════════════════════════════════════
+   V5 ADDITIONS
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Attribution tags (Q2 Reality Attribution) ── */
+.attr-section { margin-bottom:13px; }
+.attr-section-label {
+  font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--t-dim); margin-bottom:7px;
+  display:flex; align-items:center; gap:5px;
+}
+.attr-section-label::before {
+  content:''; display:block; width:2px; height:11px;
+  border-radius:1px; background:#c8a840; opacity:0.65;
+}
+.attr-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.attr-chip {
+  height:34px; padding:0 12px;
+  background:var(--deep-2); border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  font-family:inherit; font-size:12px; font-weight:600;
+  color:var(--t-dim); cursor:pointer; transition:all 0.18s;
+  letter-spacing:0.02em; -webkit-tap-highlight-color:transparent;
+}
+.attr-chip:active { transform:scale(0.95); }
+.attr-chip.active { background:rgba(200,168,64,0.12); border-color:#c8a840; color:#c8a840; }
+
+/* ── Low-energy mode ── */
+.le-toggle-row {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 0 2px;
+  border-top:1px solid var(--b-hair);
+  margin-top:10px;
+}
+.le-toggle-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  height:36px; padding:0 13px;
+  background:transparent; border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--t-dim); cursor:pointer; transition:all 0.2s;
+  letter-spacing:0.04em; flex-shrink:0;
+}
+.le-toggle-btn.active { background:rgba(61,122,110,0.12); border-color:var(--verdi); color:var(--verdi-hi); }
+.le-hint { font-size:11px; color:var(--t-ghost); line-height:1.4; flex:1; }
+
+/* ── Archive sub-tabs ── */
+.arc-subtabs { display:flex; gap:5px; margin-bottom:13px; }
+.arc-subtab {
+  flex:1; height:34px;
+  background:var(--deep-2); border:1px solid var(--b-line);
+  border-radius:var(--r-sm);
+  font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--t-dim); cursor:pointer; transition:all 0.2s;
+}
+.arc-subtab.active { background:var(--deep-4); border-color:var(--b-copper); color:var(--copper-hi); }
+
+/* ── Analytics panel ── */
+.analytics-wrap { }
+.stat-card {
+  background:var(--deep-1); border:1px solid var(--b-line);
+  border-radius:var(--r-lg); padding:15px 15px 14px;
+  margin-bottom:11px; box-shadow:0 2px 14px rgba(0,0,0,0.35);
+}
+.stat-card-title {
+  font-size:10px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--t-dim); margin-bottom:12px;
+  display:flex; align-items:center; gap:7px;
+}
+.stat-card-title::after { content:''; flex:1; height:1px; background:var(--b-hair); }
+.facts-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.fact-cell {
+  background:var(--deep-2); border:1px solid var(--b-hair);
+  border-radius:var(--r-sm); padding:10px 12px;
+}
+.fact-num {
+  font-family:Georgia,serif; font-size:26px; font-weight:900;
+  color:var(--copper-hi); line-height:1;
+}
+.fact-unit { font-size:12px; color:var(--copper); font-weight:700; margin-left:2px; }
+.fact-desc { font-size:11px; color:var(--t-dim); margin-top:4px; line-height:1.4; }
+.stat-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.stat-row:last-child { margin-bottom:0; }
+.stat-row-label { font-size:12px; color:var(--t-mid); min-width:82px; flex-shrink:0; font-weight:600; }
+.stat-bar-wrap { flex:1; height:8px; background:var(--deep-4); border-radius:4px; overflow:hidden; }
+.stat-bar { height:100%; border-radius:4px; transition:width 0.55s cubic-bezier(0.4,0,0.2,1); }
+.stat-bar.clr-inertia  { background:var(--ember); }
+.stat-bar.clr-strategy { background:var(--copper); }
+.stat-bar.clr-energy   { background:var(--verdi); }
+.stat-bar.clr-external { background:#6e9fbe; }
+.stat-bar.clr-system   { background:#8a7ab0; }
+.stat-pct { font-size:11px; color:var(--t-dim); min-width:34px; text-align:right; font-family:'SF Mono','Menlo',monospace; }
+.range-seg { display:flex; gap:5px; margin-bottom:12px; }
+.range-btn {
+  flex:1; height:30px;
+  background:var(--deep-2); border:1px solid var(--b-hair);
+  border-radius:var(--r-xs);
+  font-family:inherit; font-size:11px; font-weight:700;
+  color:var(--t-ghost); cursor:pointer; transition:all 0.15s;
+}
+.range-btn.active { background:var(--deep-4); border-color:var(--b-copper); color:var(--copper); }
+.no-data-msg { text-align:center; padding:28px 10px; font-size:12px; color:var(--t-ghost); line-height:1.7; }
+
+/* Archive entry badges */
+.arc-le-badge {
+  display:inline-flex; align-items:center; gap:3px;
+  font-size:10px; color:var(--verdi-hi);
+  background:rgba(61,122,110,0.1); border:1px solid var(--verdi-lo);
+  padding:1px 6px; border-radius:5px; margin-left:6px;
+  font-weight:700; letter-spacing:0.04em; vertical-align:middle;
+}
+.arc-attr-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.arc-attr-tag {
+  font-size:10px; color:var(--t-dim);
+  background:rgba(200,168,64,0.06); border:1px solid var(--b-copper);
+  padding:1px 6px; border-radius:4px; font-weight:700; letter-spacing:0.04em;
+}
+
+/* Repeat notice (non-punitive) */
+.repeat-notice { border-color:var(--b-copper) !important; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="app-wrap">
+
+  <!-- ════════════════════════ TOP BAR ════════════════════════ -->
+  <header class="top-bar">
+    <div class="top-row1">
+      <div class="logotype">
+        <span class="logo-num">4540</span>
+        <span class="logo-rule"></span>
+        <div>
+          <div class="logo-tagline">电商进化模型</div>
+          <div class="logo-tagline" style="color:var(--t-ghost);font-size:10px;letter-spacing:0.06em">EVOLUTION LOGBOOK</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <div class="top-date" id="topDate">—</div>
+        <div class="save-chip" id="saveChip"><span class="dot"></span><span id="saveTxt">就绪</span></div>
+      </div>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn" id="tab-today"   onclick="switchTab('today')">✍️ 今日复盘</button>
+      <button class="tab-btn" id="tab-archive" onclick="switchTab('archive')">🗄 历史档案</button>
+    </div>
+  </header>
+
+  <!-- ════════════════════════ SECTION: TODAY ════════════════════════ -->
+  <div class="section" id="sec-today">
+
+    <!-- Timer -->
+    <div class="timer-card" style="margin:14px 14px 0">
+      <div class="timer-body">
+        <div class="timer-center">
+          <svg class="ring-svg" width="154" height="154" viewBox="0 0 154 154">
+            <circle class="ring-track" cx="77" cy="77" r="66" fill="none" stroke-width="6"/>
+            <circle class="ring-fill" id="ringFill"
+              cx="77" cy="77" r="66" fill="none" stroke-width="6"
+              stroke-dasharray="414.69" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-overlay">
+            <div class="t-digits" id="tDigits">30:00</div>
+            <div class="t-sub">FOCUS WINDOW</div>
+          </div>
+        </div>
+        <div class="timer-btns">
+          <button class="btn btn-copper" id="btnStart" onclick="timerStart()" style="flex:2">▶ 开始反思</button>
+          <button class="btn btn-muted hidden" id="btnPause" onclick="timerPause()" style="flex:2">⏸ 暂停</button>
+          <button class="btn btn-ghost" onclick="timerReset()" style="flex:1; font-size:18px;">↺</button>
+        </div>
+        <!-- V5: Low-energy mode toggle -->
+        <div class="le-toggle-row">
+          <button class="le-toggle-btn" id="leToggleBtn" onclick="toggleLowEnergy()">◎ 低能量模式</button>
+          <span class="le-hint" id="leHint">生病 / 连续高压 / 极度疲劳时开启</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode strip -->
+    <div class="mode-strip">
+      <button class="mode-pill" id="modeWrite" onclick="setMode('write')">✍️ 书写模式</button>
+      <button class="mode-pill" id="modeDemo"  onclick="setMode('demo')">📖 案例演示</button>
+    </div>
+
+    <!-- ── WRITE MODE ── -->
+    <div id="writeCards">
+    <div class="cards">
+
+      <!-- Q1 -->
+      <div class="qcard qcard-q1">
+        <div class="qcard-head">
+          <span class="qbadge">Q1</span>
+          <div><div class="qcard-title">微观账本与时间审计</div><div class="qcard-en">MICRO LEDGER · TIME AUDIT</div></div>
+        </div>
+        <div class="qcard-body">
+          <div class="fld-row">
+            <div class="fld">
+              <div class="flabel">今日支出</div>
+              <textarea class="fi" id="q1_spend" rows="3" placeholder="广告 $200&#10;货款 $1,500&#10;工具 $29" oninput="autoSave()"></textarea>
+            </div>
+            <div class="fld">
+              <div class="flabel">剩余本金</div>
+              <textarea class="fi" id="q1_capital" rows="3" placeholder="账户 $18,340&#10;备用 $5,000" oninput="autoSave()"></textarea>
+            </div>
+          </div>
+          <div class="fld-row">
+            <div class="fld">
+              <div class="flabel">⚡ 高效工时</div>
+              <textarea class="fi" id="q1_work" rows="3" placeholder="10:00–12:30&#10;选品分析 2.5h" oninput="autoSave()"></textarea>
+            </div>
+            <div class="fld">
+              <div class="flabel">🕳 黑洞时间</div>
+              <textarea class="fi" id="q1_hole" rows="3" placeholder="刷短视频 1.5h&#10;无效会议 1h" oninput="autoSave()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qcard qcard-q2">
+        <div class="qcard-head">
+          <span class="qbadge">Q2</span>
+          <div><div class="qcard-title">痛苦诊断与补丁原则</div><div class="qcard-en">PAIN DIAGNOSIS · PATCH RULE</div></div>
+        </div>
+        <div class="qcard-body">
+          <!-- V5: Reality Attribution chips -->
+          <div class="attr-section">
+            <div class="attr-section-label">偏差归因 · REALITY ATTRIBUTION</div>
+            <div class="attr-chips" id="attrChips">
+              <button class="attr-chip" data-val="Inertia"  onclick="toggleAttr(this)">意志 · Inertia</button>
+              <button class="attr-chip" data-val="Strategy" onclick="toggleAttr(this)">认知 · Strategy</button>
+              <button class="attr-chip" data-val="Energy"   onclick="toggleAttr(this)">精力 · Energy</button>
+              <button class="attr-chip" data-val="External" onclick="toggleAttr(this)">外部 · External</button>
+              <button class="attr-chip" data-val="System"   onclick="toggleAttr(this)">链路 · System</button>
+            </div>
+          </div>
+          <div class="fld">
+            <div class="flabel">今日卡壳痛点</div>
+            <textarea class="fi" id="q2_pain" rows="3" placeholder="今天最消耗精力的卡壳是什么？根源在哪？" oninput="autoSave()"></textarea>
+          </div>
+          <div class="fld">
+            <div class="flabel">下不为例 · 硬性无脑原则</div>
+            <textarea class="fi" id="q2_rule" rows="3" placeholder="为根除此痛点制定一条冰冷的、无需思考直接执行的规则" oninput="autoSave()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qcard qcard-q3">
+        <div class="qcard-head">
+          <span class="qbadge">Q3</span>
+          <div><div class="qcard-title">45岁资产对齐校验</div><div class="qcard-en">45-PLAN ASSET ALIGNMENT</div></div>
+        </div>
+        <div class="qcard-body">
+          <div class="fld">
+            <div class="flabel">45岁自由愿景核对</div>
+            <textarea class="fi" id="q3_vision" rows="3" placeholder="45岁想要的生活状态？写下来重新感受一遍。" oninput="autoSave()"></textarea>
+          </div>
+          <div class="fld">
+            <div class="flabel">今日动作 · 是否在构筑半自动 FBA 资产机器？</div>
+            <textarea class="fi" id="q3_align" rows="3" placeholder="✅ 是 / ❌ 否 — 分析今天的核心动作是否在积累可复利的品牌/流量/系统资产" oninput="autoSave()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qcard qcard-q4">
+        <div class="qcard-head">
+          <span class="qbadge">Q4</span>
+          <div><div class="qcard-title">明天唯一核心动作</div><div class="qcard-en">ONE COLD COMMAND · CLOSED LOOP</div></div>
+        </div>
+        <div class="qcard-body">
+          <div class="fld">
+            <div class="flabel">明日闭环指令</div>
+            <textarea class="fi" id="q4_cmd" rows="4" style="min-height:88px"
+              placeholder="格式：具体时间 + 冰冷行动动词 + 明确数量&#10;&#10;例：09:30 打开 Helium10，筛选月销≥300词，输出 5 个候选词库并截图存档"
+              oninput="autoSave()"></textarea>
+          </div>
+          <div class="q4-checklist">
+            <strong>闭环三要素检验</strong><br>
+            ① 有没有写<strong>具体几点几分</strong>？<br>
+            ② 动词是否<strong>冰冷可执行</strong>（打开 / 筛选 / 发出 / 截图）？<br>
+            ③ 结果是否<strong>有明确数量</strong>（5个 / 3份 / 1封）？
+          </div>
+        </div>
+      </div>
+
+    </div><!-- .cards -->
+    </div><!-- #writeCards -->
+
+    <!-- ── DEMO MODE ── -->
+    <div id="demoCards" class="hidden">
+    <div class="demo-wrap">
+      <div class="demo-label">📖 标准案例 · 某跨境 FBA 卖家的典型一天</div>
+
+      <div class="dcard dc-q1">
+        <div class="dcard-head"><span class="dbadge">Q1</span><span class="dtitle">微观账本与时间审计</span></div>
+        <div class="dcard-body">
+          <div class="drow"><div class="dkey">今日支出</div><div class="dval"><strong>广告费 $480 · FBA 头程 $1,200 · 工具订阅 $29</strong></div></div>
+          <div class="drow"><div class="dkey">剩余本金</div><div class="dval"><strong>账户余额 $18,340 · 备用金 $5,000</strong></div></div>
+          <div class="drow"><div class="dkey">高效工时</div><div class="dval">10:00–12:30 <strong>选品分析 2.5h</strong> · 20:00–22:00 <strong>邮件谈判 2h</strong></div></div>
+          <div class="drow"><div class="dkey">黑洞时间</div><div class="dval">刷短视频 <strong>1.5h</strong> · 无效会议 <strong>1h</strong> — 共浪费 <strong>2.5h</strong></div></div>
+        </div>
+      </div>
+
+      <div class="dcard dc-q2">
+        <div class="dcard-head"><span class="dbadge">Q2</span><span class="dtitle">痛苦诊断与补丁原则</span></div>
+        <div class="dcard-body">
+          <div class="drow"><div class="dkey">今日卡壳痛点</div><div class="dval">供应商报价含糊，无 MOQ 明细，反复沟通耗时 <strong>1.5h</strong>，谈判陷入低价拉锯</div></div>
+          <div class="drow"><div class="dkey">下不为例原则</div><div class="dval"><strong>凡报价无标准模板、无 MOQ 明细的供应商，直接踢出名单，不二次跟进。</strong></div></div>
+        </div>
+      </div>
+
+      <div class="dcard dc-q3">
+        <div class="dcard-head"><span class="dbadge">Q3</span><span class="dtitle">45岁资产对齐校验</span></div>
+        <div class="dcard-body">
+          <div class="drow"><div class="dkey">45岁愿景核对</div><div class="dval">持有 <strong>3 个半自动品牌店铺</strong>，月净利 ≥ $15k，每年出境旅行 4 次，不被任何人日程绑架</div></div>
+          <div class="drow"><div class="dkey">今日动作校验</div><div class="dval"><strong>✅ 是。</strong>优化 listing 标题 = 构筑有机流量资产，符合"机器赚钱"方向。</div></div>
+        </div>
+      </div>
+
+      <div class="dcard dc-q4">
+        <div class="dcard-head"><span class="dbadge">Q4</span><span class="dtitle">明天唯一核心动作</span></div>
+        <div class="dcard-body">
+          <div class="drow"><div class="dkey">明日闭环指令</div><div class="dval"><strong>09:30</strong> 开启 Helium10，筛选月销 ≥300、评分 ≥4.3 的细分词，<strong>输出 5 个候选词库并截图存档</strong></div></div>
+        </div>
+      </div>
+    </div>
+    </div><!-- #demoCards -->
+
+  </div><!-- #sec-today -->
+
+  <!-- ════════════════════════ SECTION: ARCHIVE ════════════════════════ -->
+  <div class="section" id="sec-archive">
+    <div class="section-archive">
+      <div class="archive-header">
+        <div class="archive-title">🗄 历史档案馆</div>
+        <div class="archive-count" id="arcCount">0 条</div>
+      </div>
+      <!-- V5: Sub-tab navigation -->
+      <div class="arc-subtabs">
+        <button class="arc-subtab" id="arcTab-list"  onclick="switchArcTab('list')">📋 记录列表</button>
+        <button class="arc-subtab" id="arcTab-stats" onclick="switchArcTab('stats')">📊 周度审计</button>
+      </div>
+      <div id="arcList"><!-- Rendered by JS --></div>
+      <div id="arcStats" class="hidden analytics-wrap"><!-- Rendered by JS --></div>
+    </div>
+  </div>
+
+</div><!-- .app-wrap -->
+
+<!-- ════════════════════════ BOTTOM BAR ════════════════════════ -->
+<div class="bottom-bar">
+  <div class="bottom-inner" id="bottomInner">
+    <!-- today tab -->
+    <button class="btn btn-verdi" id="bbSeal" onclick="showSealDialog()" style="flex:1;font-size:13px">💾 封存今日</button>
+    <button class="btn btn-copper" id="bbExport" onclick="exportToday()" style="flex:2">📋 复制今日文本</button>
+  </div>
+</div>
+
+<!-- ════════════════════════ EXPORT SHEET ════════════════════════ -->
+<div class="sheet-bg" id="exportSheet" onclick="bgClick(event,'exportSheet')">
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">📋 今日反思文本</div>
+    <div class="sheet-hint">系统已拦截自动复制。请 <strong style="color:var(--copper-hi)">长按下方文本框 → 全选 → 复制</strong>，再粘贴到任意笔记。</div>
+    <textarea class="sheet-ta" id="exportTA" readonly onclick="this.select()"></textarea>
+    <div class="sheet-btns">
+      <button class="btn btn-ghost btn-w" onclick="closeSheet('exportSheet')">关闭</button>
+      <button class="btn btn-copper btn-w" onclick="retryCopy('exportTA','exportSheet')">再次尝试复制</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ ARC EXPORT SHEET ════════════════════════ -->
+<div class="sheet-bg" id="arcExportSheet" onclick="bgClick(event,'arcExportSheet')">
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">📋 历史档案文本</div>
+    <div class="sheet-hint">请 <strong style="color:var(--copper-hi)">长按下方文本框 → 全选 → 复制</strong></div>
+    <textarea class="sheet-ta" id="arcExportTA" readonly onclick="this.select()"></textarea>
+    <div class="sheet-btns">
+      <button class="btn btn-ghost btn-w" onclick="closeSheet('arcExportSheet')">关闭</button>
+      <button class="btn btn-copper btn-w" onclick="retryCopy('arcExportTA','arcExportSheet')">再次尝试复制</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ SEAL DIALOG ════════════════════════ -->
+<div class="dialog-bg" id="sealDialog" onclick="bgClick(event,'sealDialog')">
+  <div class="dialog-box">
+    <div class="dialog-icon">📦</div>
+    <div class="dialog-title">封存今日复盘</div>
+    <div class="dialog-msg">
+      将把当前 Q1–Q4 的内容永久存入<strong style="color:var(--t-bright)">本地历史档案馆</strong>，随后清空输入框，开启新的一天。<br><br>
+      确认已完成今日书写，准备封存吗？
+    </div>
+    <div class="dialog-btns">
+      <button class="btn btn-ghost" onclick="closeDialog('sealDialog')">再想想</button>
+      <button class="btn btn-copper" onclick="confirmSeal()">确认封存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ DELETE DIALOG ════════════════════════ -->
+<div class="dialog-bg" id="delDialog" onclick="bgClick(event,'delDialog')">
+  <div class="dialog-box">
+    <div class="dialog-icon">🗑️</div>
+    <div class="dialog-title">删除这条记录</div>
+    <div class="dialog-msg">此操作<strong style="color:var(--ember)">不可撤销</strong>，该日复盘数据将被永久抹除。<br><br>确认删除吗？</div>
+    <div class="dialog-btns">
+      <button class="btn btn-ghost" onclick="closeDialog('delDialog')">取消</button>
+      <button class="btn btn-dng" onclick="confirmDelete()">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ REPEAT PATTERN DIALOG ════════════════════════ -->
+<div class="dialog-bg" id="repeatAlarmDialog" onclick="bgClick(event,'repeatAlarmDialog')">
+  <div class="dialog-box repeat-notice">
+    <div class="dialog-icon">📊</div>
+    <div class="dialog-title">模式重复检测</div>
+    <div class="dialog-msg" style="text-align:left;line-height:1.75;">
+      系统检测到你近 3 条记录的 Q4 动作存在<strong style="color:var(--copper-hi)">高度相似的关键词</strong>。<br><br>
+      这可能意味着：该动作尚未完成并被重复推进，或目标需要拆解为更细粒度的执行步骤。<br><br>
+      本次记录已正常封存。建议明日在 Q4 中明确标注执行状态或调整动作颗粒度。
+    </div>
+    <div class="dialog-btns">
+      <button class="btn btn-ghost btn-w" onclick="closeDialog('repeatAlarmDialog')">已知悉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ HARD LOCK DIALOG ════════════════════════ -->
+<div class="dialog-bg" id="hardLockDialog">
+  <div class="dialog-box" style="background:var(--deep-3);">
+    <div class="dialog-icon" style="font-size:34px">⏱️</div>
+    <div class="dialog-title" style="font-size:15px">30分钟窗口已关闭</div>
+    <div class="dialog-msg" style="text-align:left;line-height:1.8;color:var(--t-mid);">
+      计时结束，输入已锁定。<br><br>
+      当前可用操作：<strong style="color:var(--copper-hi)">封存今日记录</strong> 或 <strong style="color:var(--copper-hi)">导出文本复制</strong>。
+    </div>
+    <div class="dialog-btns">
+      <button class="btn btn-ghost btn-w" onclick="closeDialog('hardLockDialog')">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ JAVASCRIPT ════════════════════════ -->
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════
+   CONSTANTS & STATE
+══════════════════════════════════════════════════════════════ */
+const DRAFT_KEY   = '4540_draft_v3';
+const ARCHIVE_KEY = '4540_arc_v3';
+const FIELDS      = ['q1_spend','q1_capital','q1_work','q1_hole',
+                     'q2_pain','q2_rule','q3_vision','q3_align','q4_cmd'];
+const FIELDS_Q123 = ['q1_spend','q1_capital','q1_work','q1_hole',
+                     'q2_pain','q2_rule','q3_vision','q3_align'];
+
+/* Attribution display map */
+const ATTR_LABELS = {
+  Inertia:  '意志 · Inertia',
+  Strategy: '认知 · Strategy',
+  Energy:   '精力 · Energy',
+  External: '外部 · External',
+  System:   '链路 · System',
+};
+const ATTR_COLORS = {
+  Inertia: 'clr-inertia', Strategy: 'clr-strategy',
+  Energy:  'clr-energy',  External:  'clr-external', System: 'clr-system',
+};
+
+let currentTab     = 'today';
+let currentArcTab  = 'list';
+let currentMode    = 'write';
+let timerSec       = 1800;
+let timerActive    = false;
+let timerTid       = null;
+let audioCtx       = null;
+let saveTid        = null;
+let pendingDelId   = null;
+let alertFiredAt5  = false;
+let hardLockFired  = false;
+let lowEnergyMode  = false;
+let analyticsRange = 7;       // days shown in analytics (7 or 30)
+const CIRC         = 2 * Math.PI * 66; // 414.69
+
+/* ══════════════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderDate();
+  loadDraft();
+  setMode('write');
+  switchTab('today');
+  updateTimerUI();
+  renderArchive();
+});
+
+function renderDate() {
+  const d    = new Date();
+  const days = ['日','一','二','三','四','五','六'];
+  document.getElementById('topDate').textContent =
+    `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} 周${days[d.getDay()]}`;
+}
+
+const pad = n => String(n).padStart(2,'0');
+
+/* ══════════════════════════════════════════════════════════════
+   TAB / MODE SWITCHING
+══════════════════════════════════════════════════════════════ */
+function switchTab(tab) {
+  currentTab = tab;
+  ['today','archive'].forEach(t => {
+    document.getElementById(`sec-${t}`).classList.toggle('active', t===tab);
+    document.getElementById(`tab-${t}`).classList.toggle('active', t===tab);
+  });
+  const bi = document.getElementById('bottomInner');
+  if (tab === 'today') {
+    bi.innerHTML = `
+      <button class="btn btn-verdi" id="bbSeal" onclick="showSealDialog()" style="flex:1;font-size:13px">💾 封存今日</button>
+      <button class="btn btn-copper" id="bbExport" onclick="exportToday()" style="flex:2">📋 复制今日文本</button>`;
+  } else {
+    bi.innerHTML = `
+      <button class="btn btn-ghost btn-w" onclick="switchTab('today')" style="font-size:13px">← 返回书写</button>`;
+  }
+  if (tab === 'archive') {
+    switchArcTab(currentArcTab);
+  }
+}
+
+function setMode(m) {
+  currentMode = m;
+  document.getElementById('writeCards').classList.toggle('hidden', m!=='write');
+  document.getElementById('demoCards').classList.toggle('hidden', m!=='demo');
+  document.getElementById('modeWrite').classList.toggle('on', m==='write');
+  document.getElementById('modeDemo').classList.toggle('on', m==='demo');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ARCHIVE SUB-TABS
+══════════════════════════════════════════════════════════════ */
+function switchArcTab(tab) {
+  currentArcTab = tab;
+  document.getElementById('arcTab-list').classList.toggle('active', tab==='list');
+  document.getElementById('arcTab-stats').classList.toggle('active', tab==='stats');
+  document.getElementById('arcList').classList.toggle('hidden', tab!=='list');
+  document.getElementById('arcStats').classList.toggle('hidden', tab!=='stats');
+  if (tab === 'list')  renderArchive();
+  if (tab === 'stats') renderAnalytics();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   V5: ATTRIBUTION CHIPS
+══════════════════════════════════════════════════════════════ */
+function toggleAttr(el) {
+  el.classList.toggle('active');
+  autoSave();
+}
+
+function getSelectedAttrs() {
+  return [...document.querySelectorAll('#attrChips .attr-chip.active')]
+    .map(el => el.dataset.val);
+}
+
+function setAttrChips(arr) {
+  document.querySelectorAll('#attrChips .attr-chip').forEach(el => {
+    el.classList.toggle('active', (arr||[]).includes(el.dataset.val));
+  });
+}
+
+function clearAttrChips() {
+  document.querySelectorAll('#attrChips .attr-chip').forEach(el => el.classList.remove('active'));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   V5: LOW-ENERGY MODE
+══════════════════════════════════════════════════════════════ */
+function toggleLowEnergy() {
+  lowEnergyMode = !lowEnergyMode;
+  const btn  = document.getElementById('leToggleBtn');
+  const hint = document.getElementById('leHint');
+  btn.classList.toggle('active', lowEnergyMode);
+  if (lowEnergyMode) {
+    btn.textContent = '◉ 低能量模式 · 已开启';
+    hint.textContent = '计时器已挂起，Q4 校验已降级为最低限度';
+    hint.style.color = 'var(--verdi-hi)';
+    // Suspend timer pressure if running
+    if (timerActive) timerPause();
+    // Show sub-label on timer digits
+    document.getElementById('tDigits').style.opacity = '0.5';
+    toast('低能量模式已开启 — 计时压力已解除', '', 3000);
+  } else {
+    btn.textContent = '◎ 低能量模式';
+    hint.textContent = '生病 / 连续高压 / 极度疲劳时开启';
+    hint.style.color = '';
+    document.getElementById('tDigits').style.opacity = '';
+    toast('已恢复标准模式', '', 2500);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   AUDIO
+══════════════════════════════════════════════════════════════ */
+function unlockAudio() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = audioCtx.createBuffer(1,1,22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+  } catch(e){ audioCtx=null; }
+}
+
+function tone(freq, delay, dur, vol) {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state==='suspended') audioCtx.resume();
+    const t0   = audioCtx.currentTime + delay;
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type   = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.05);
+    gain.gain.linearRampToValueAtTime(vol * 0.75, t0 + dur - 0.1);
+    gain.gain.linearRampToValueAtTime(0, t0 + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.06);
+  } catch(e){}
+}
+
+// Gentle end-of-session chime: C5 · C5 · E5
+function playAlarm() {
+  tone(523.25, 0.0,  0.55, 0.25);
+  tone(523.25, 0.75, 0.55, 0.25);
+  tone(659.25, 1.5,  0.85, 0.20);
+}
+// Phase-shift notification: two measured tones
+function playPhaseShift() {
+  tone(659.25, 0.0, 0.3, 0.18);
+  tone(523.25, 0.4, 0.4, 0.15);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TIMER
+   Phase 1 > 300s: standard
+   Phase 2 1–300s: focus redirect (fires once, low-energy exempt)
+   Phase 3 0s: session close (low-energy exempt from hard-lock)
+══════════════════════════════════════════════════════════════ */
+function timerStart() {
+  unlockAudio();
+  if (timerActive) return;
+  if (lowEnergyMode) {
+    toast('低能量模式下计时器为可选项，已启动计时', '', 2800);
+  }
+  timerActive = true;
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('btnPause').classList.remove('hidden');
+  timerTid = setInterval(timerTick, 1000);
+}
+
+function timerPause() {
+  if (!timerActive) return;
+  timerActive = false; clearInterval(timerTid);
+  document.getElementById('btnPause').classList.add('hidden');
+  const bs = document.getElementById('btnStart');
+  bs.classList.remove('hidden'); bs.textContent = '▶ 继续';
+}
+
+function timerReset() {
+  clearInterval(timerTid);
+  timerActive   = false;
+  timerSec      = 1800;
+  alertFiredAt5 = false;
+  hardLockFired = false;
+  unlockAllFields();
+  updateTimerUI();
+  document.getElementById('btnPause').classList.add('hidden');
+  const bs = document.getElementById('btnStart');
+  bs.classList.remove('hidden'); bs.textContent = '▶ 开始反思';
+  if (lowEnergyMode) document.getElementById('tDigits').style.opacity = '0.5';
+}
+
+function timerTick() {
+  /* Phase 3: session close */
+  if (timerSec <= 0) {
+    if (!hardLockFired) {
+      hardLockFired = true;
+      clearInterval(timerTid);
+      timerActive = false; timerSec = 0;
+      updateTimerUI();
+      playAlarm();
+      // Low-energy mode: gentle notice only, no hard lock
+      if (lowEnergyMode) {
+        toast('⏱️ 计时结束。低能量模式下输入保持开放。', '', 4000);
+      } else {
+        lockAllFields();
+        freezeBottomBar();
+        openDialog('hardLockDialog');
+      }
+      document.getElementById('btnPause').classList.add('hidden');
+      const bs = document.getElementById('btnStart');
+      bs.classList.remove('hidden');
+      bs.textContent = lowEnergyMode ? '◉ 已结束' : '⊘ 已关闭';
+      if (!lowEnergyMode) { bs.disabled = true; bs.style.opacity = '0.4'; }
+    }
+    return;
+  }
+
+  timerSec--;
+
+  /* Phase 2: focus redirect at 5 min (skip in low-energy mode) */
+  if (timerSec <= 300 && !alertFiredAt5) {
+    alertFiredAt5 = true;
+    if (!lowEnergyMode) {
+      playPhaseShift();
+      setMode('write');
+      lockQ123Fields();
+      setTimeout(() => {
+        const q4 = document.getElementById('q4_cmd');
+        if (q4) { q4.scrollIntoView({behavior:'smooth',block:'center'}); q4.focus(); }
+      }, 400);
+      toast('⏱️ 进入决策阶段（最后 5 分钟）。Q4 输入框已聚焦。', '', 5500);
+    }
+  }
+
+  updateTimerUI();
+}
+
+function updateTimerUI() {
+  const m = Math.floor(timerSec / 60), s = timerSec % 60;
+  document.getElementById('tDigits').textContent = `${pad(m)}:${pad(s)}`;
+  const pct  = timerSec / 1800;
+  document.getElementById('ringFill').style.strokeDashoffset = CIRC * (1 - pct);
+  const warn = timerSec <= 300 && timerSec > 0 && !lowEnergyMode;
+  document.getElementById('tDigits').classList.toggle('warn', warn);
+  document.getElementById('ringFill').classList.toggle('warn', warn);
+}
+
+/* Field state helpers */
+function lockQ123Fields() {
+  FIELDS_Q123.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.readOnly=true; el.style.opacity='0.45'; el.style.cursor='not-allowed'; }
+  });
+}
+function lockAllFields() {
+  FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.readOnly=true; el.style.opacity='0.45'; el.style.cursor='not-allowed'; }
+  });
+}
+function unlockAllFields() {
+  FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.readOnly=false; el.style.opacity=''; el.style.cursor=''; }
+  });
+  const bs = document.getElementById('btnStart');
+  if (bs) { bs.disabled=false; bs.style.opacity=''; }
+}
+function freezeBottomBar() {
+  const bi = document.getElementById('bottomInner');
+  if (bi) bi.innerHTML = `
+    <button class="btn btn-verdi" onclick="showSealDialog()" style="flex:1;font-size:13px">💾 封存今日</button>
+    <button class="btn btn-copper" onclick="exportToday()" style="flex:2">📋 导出复制</button>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   AUTO SAVE — includes attribution array
+══════════════════════════════════════════════════════════════ */
+function autoSave() {
+  setSaveChip('saving');
+  clearTimeout(saveTid);
+  saveTid = setTimeout(commitSave, 500);
+}
+
+function commitSave() {
+  const obj = { _ts: new Date().toISOString() };
+  FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+  obj.attribution = getSelectedAttrs();
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(obj));
+    setSaveChip('saved'); setTimeout(() => setSaveChip('idle'), 2500);
+  } catch(e) { setSaveChip('idle'); }
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    FIELDS.forEach(id => { const el = document.getElementById(id); if (el && obj[id]!=null) el.value = obj[id]; });
+    if (obj.attribution) setAttrChips(obj.attribution);
+    setSaveChip('saved'); setTimeout(() => setSaveChip('idle'), 2000);
+  } catch(e) {}
+}
+
+function clearDraft() {
+  FIELDS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  clearAttrChips();
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
+  setSaveChip('idle');
+}
+
+function setSaveChip(state) {
+  const chip = document.getElementById('saveChip'), txt = document.getElementById('saveTxt');
+  chip.className = 'save-chip';
+  if (state==='saving') { chip.classList.add('saving'); txt.textContent='保存中'; }
+  else if (state==='saved') { chip.classList.add('saved'); txt.textContent='已保存 ✓'; }
+  else { txt.textContent='就绪'; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ARCHIVE — read / write
+══════════════════════════════════════════════════════════════ */
+function loadArchive() {
+  try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveArchive(arr) {
+  try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SEAL TODAY → ARCHIVE
+   V5 constraints (calibrated, non-punitive):
+   [A] Q4 minimum 10 non-whitespace chars (standard) / non-empty (low-energy)
+   [B] Q4 closed-loop structure ≥ 2/3 signals (standard only)
+   [C] Repeat-pattern detection → objective notice (not alarm)
+══════════════════════════════════════════════════════════════ */
+function showSealDialog() { openDialog('sealDialog'); }
+
+function confirmSeal() {
+  const obj = { _ts: new Date().toISOString(), isLowEnergy: lowEnergyMode };
+  FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value || ''; });
+  obj.attribution = getSelectedAttrs();
+
+  const q4Raw   = (obj['q4_cmd'] || '');
+  const q4Clean = q4Raw.replace(/\s/g, '');
+
+  /* ── [A] Minimum content gate ── */
+  if (lowEnergyMode) {
+    // Low-energy: just needs something written
+    if (q4Clean.length === 0) {
+      closeDialog('sealDialog');
+      toast('⚠️ Q4 需要填写至少一个最低限度动作才能封存。', 'err', 4500);
+      setTimeout(() => {
+        const q4 = document.getElementById('q4_cmd');
+        if (q4) { q4.scrollIntoView({behavior:'smooth',block:'center'}); q4.focus(); }
+      }, 200);
+      return;
+    }
+  } else {
+    // Standard: minimum 10 chars + structural check
+    if (q4Clean.length < 10) {
+      closeDialog('sealDialog');
+      toast('⚠️ 封存未通过：Q4 核心动作需包含明确的时间、动词与数量闭环，以便明日客观执行。', 'err', 5500);
+      setTimeout(() => {
+        const q4 = document.getElementById('q4_cmd');
+        if (q4) { q4.scrollIntoView({behavior:'smooth',block:'center'}); q4.focus(); }
+      }, 200);
+      return;
+    }
+
+    /* ── [B] Closed-loop structure check (standard mode only) ── */
+    const hasTime = /\d{1,2}[:：点时][0-5]?\d?|早上|下午|上午|晚上/.test(q4Raw);
+    const hasVerb = /打开|筛选|发出|截图|提交|上传|联系|完成|输出|发送|下单|审核|测试|写|建|做|跑|launch|send|upload|submit|review|filter|open|post/i.test(q4Raw);
+    const hasQty  = /\d+\s*[个条份封页篇张次项款步]|\d+\s*(pcs|units|items|copies)/i.test(q4Raw);
+    const signals = (hasTime?1:0) + (hasVerb?1:0) + (hasQty?1:0);
+
+    if (signals < 2) {
+      closeDialog('sealDialog');
+      toast('⚠️ 封存未通过：Q4 核心动作需包含明确的时间、动词与数量闭环，以便明日客观执行。', 'err', 5500);
+      setTimeout(() => {
+        const q4 = document.getElementById('q4_cmd');
+        if (q4) { q4.scrollIntoView({behavior:'smooth',block:'center'}); q4.focus(); }
+      }, 200);
+      return;
+    }
+  }
+
+  /* ── [C] Repeat-pattern detection ── */
+  const extractTokens = text => {
+    const m = text.match(/[\u4e00-\u9fa5]{2,6}|[A-Za-z]{4,}/g) || [];
+    return [...new Set(m)].sort((a,b) => b.length-a.length).slice(0, 6);
+  };
+  const overlapCount = (a, b) => a.filter(t => b.some(u => u.includes(t)||t.includes(u))).length;
+
+  const arc          = loadArchive();
+  const recentThree  = arc.slice(0, 3).map(r => r['q4_cmd'] || '');
+  const todayTokens  = extractTokens(q4Raw);
+  const repeatDetected = recentThree.length >= 3 &&
+    recentThree.every(prev => overlapCount(todayTokens, extractTokens(prev)) >= 3);
+
+  /* ── Write to archive ── */
+  arc.unshift(obj);
+  saveArchive(arc);
+  unlockAllFields();
+  hardLockFired = false;
+  alertFiredAt5 = false;
+  clearDraft();
+  closeDialog('sealDialog');
+  document.getElementById('arcCount').textContent = arc.length + ' 条';
+
+  if (repeatDetected) {
+    setTimeout(() => openDialog('repeatAlarmDialog'), 300);
+  } else {
+    const label = lowEnergyMode ? '（低能量）' : '';
+    toast(`📦 今日复盘已封存${label}`, 'ok', 3000);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PARSE DATE
+══════════════════════════════════════════════════════════════ */
+function parseArcDate(ts) {
+  const d = new Date(ts||'');
+  if (isNaN(d)) return { y:'—', m:'—', day:'—', full:'—', wday:'—' };
+  const days   = ['日','一','二','三','四','五','六'];
+  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  return {
+    y:    d.getFullYear(),
+    m:    months[d.getMonth()],
+    mNum: pad(d.getMonth()+1),
+    day:  pad(d.getDate()),
+    full: `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,
+    wday: `周${days[d.getDay()]}`,
+    date: d,
+  };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER ARCHIVE LIST
+══════════════════════════════════════════════════════════════ */
+function renderArchive() {
+  const arc  = loadArchive();
+  const list = document.getElementById('arcList');
+  document.getElementById('arcCount').textContent = arc.length + ' 条';
+
+  if (arc.length === 0) {
+    list.innerHTML = `
+      <div class="archive-empty">
+        <div class="icon">📭</div>
+        <p>暂无封存记录。<br>完成今日书写后，点击底部<br><strong style="color:var(--copper-hi)">「💾 封存今日」</strong>存入档案。</p>
+      </div>`;
+    return;
+  }
+  list.innerHTML = arc.map((rec, idx) => buildArcEntry(rec, idx)).join('');
+}
+
+function buildArcEntry(rec, idx) {
+  const dt = parseArcDate(rec._ts);
+  let previewTitle = `${dt.full} ${dt.wday}`;
+  let previewSnip  = '';
+  for (const f of ['q4_cmd','q2_rule','q1_spend']) {
+    const v = (rec[f]||'').trim();
+    if (v) { previewSnip = v.replace(/\n/g,' ').slice(0,50)+(v.length>50?'…':''); break; }
+  }
+
+  // V5: low-energy badge + attribution tags
+  const leBadge  = rec.isLowEnergy
+    ? `<span class="arc-le-badge">◉ 低能量</span>` : '';
+  const attrTags = (rec.attribution||[]).length
+    ? `<div class="arc-attr-tags">${(rec.attribution||[]).map(a =>
+        `<span class="arc-attr-tag">${ATTR_LABELS[a]||a}</span>`).join('')}</div>` : '';
+
+  const q1Fields = [
+    {id:'q1_spend',label:'今日支出'},{id:'q1_capital',label:'剩余本金'},
+    {id:'q1_work', label:'高效工时'},{id:'q1_hole',  label:'黑洞时间'},
+  ];
+  const q2Fields = [
+    {id:'q2_pain',label:'今日卡壳痛点'},{id:'q2_rule',label:'下不为例原则'},
+  ];
+  const q3Fields = [
+    {id:'q3_vision',label:'45岁自由愿景核对'},{id:'q3_align',label:'今日动作 · 资产机器校验'},
+  ];
+  const q4Fields = [{id:'q4_cmd',label:'明日闭环指令'}];
+
+  const buildSection = (title, fields) => {
+    const rows = fields.map(f => `
+      <div class="arc-field-group">
+        <div class="arc-field-label">${f.label}</div>
+        <div class="arc-view-field arc-field-val" data-idx="${idx}" data-field="${f.id}">${escHtml(rec[f.id]||'')}</div>
+        <textarea class="arc-edit-field arc-fi" data-idx="${idx}" data-field="${f.id}" rows="3">${escHtml(rec[f.id]||'')}</textarea>
+      </div>`).join('');
+    return `<div class="arc-q-section"><div class="arc-q-label">${title}</div>${rows}</div>`;
+  };
+
+  // Attribution in Q2 section view
+  const q2AttrView = (rec.attribution||[]).length ? `
+    <div class="arc-q-section" style="padding-top:10px">
+      <div class="arc-q-label">偏差归因</div>
+      <div class="arc-attr-tags">${(rec.attribution||[]).map(a =>
+        `<span class="arc-attr-tag">${ATTR_LABELS[a]||a}</span>`).join('')}</div>
+    </div>` : '';
+
+  return `
+    <div class="arc-entry" id="arc-entry-${idx}">
+      <div class="arc-entry-head" onclick="toggleArc(${idx})">
+        <div class="arc-date-block">
+          <div class="arc-month">${dt.m}</div>
+          <div class="arc-day">${dt.day}</div>
+          <div class="arc-year">${dt.y}</div>
+        </div>
+        <div class="arc-preview">
+          <div class="arc-preview-title">${escHtml(previewTitle)}${leBadge}</div>
+          <div class="arc-preview-snippet">${escHtml(previewSnip||'（点击展开）')}</div>
+          ${attrTags}
+        </div>
+        <div class="arc-chevron">▾</div>
+      </div>
+      <div class="arc-body collapsed arc-view-mode" id="arc-body-${idx}">
+        <div class="arc-content">
+          ${buildSection('Q1 · 微观账本与时间审计', q1Fields)}
+          ${q2AttrView}
+          ${buildSection('Q2 · 痛苦诊断与补丁原则', q2Fields)}
+          ${buildSection('Q3 · 45岁资产对齐校验',  q3Fields)}
+          ${buildSection('Q4 · 明天唯一核心动作',   q4Fields)}
+        </div>
+        <div class="arc-actions">
+          <button class="btn btn-sm btn-ghost" onclick="arcExport(${idx})">📋 复制</button>
+          <button class="btn btn-sm btn-muted arc-edit-btn" id="arc-editbtn-${idx}" onclick="arcToggleEdit(${idx})">✏️ 编辑</button>
+          <button class="btn btn-sm btn-copper arc-save-btn hidden" id="arc-savebtn-${idx}" onclick="arcSave(${idx})">💾 保存</button>
+          <button class="btn btn-sm btn-dng" onclick="arcDelPrompt(${idx})">🗑 删除</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function toggleArc(idx) {
+  const body   = document.getElementById(`arc-body-${idx}`);
+  const isOpen = body.classList.contains('expanded');
+  document.querySelectorAll('.arc-body.expanded').forEach(b => {
+    b.classList.remove('expanded'); b.classList.add('collapsed');
+  });
+  if (!isOpen) { body.classList.remove('collapsed'); body.classList.add('expanded'); }
+}
+
+function arcToggleEdit(idx) {
+  const body   = document.getElementById(`arc-body-${idx}`);
+  const isEdit = body.classList.contains('arc-edit-mode');
+  if (isEdit) {
+    const arc = loadArchive(), rec = arc[idx];
+    body.querySelectorAll('textarea.arc-fi').forEach(ta => { ta.value = rec[ta.dataset.field]||''; });
+    body.classList.remove('arc-edit-mode'); body.classList.add('arc-view-mode');
+    document.getElementById(`arc-editbtn-${idx}`).textContent = '✏️ 编辑';
+    document.getElementById(`arc-savebtn-${idx}`).classList.add('hidden');
+  } else {
+    body.classList.remove('arc-view-mode'); body.classList.add('arc-edit-mode');
+    document.getElementById(`arc-editbtn-${idx}`).textContent = '✗ 取消';
+    document.getElementById(`arc-savebtn-${idx}`).classList.remove('hidden');
+    const first = body.querySelector('textarea.arc-fi');
+    if (first) setTimeout(() => { first.focus(); first.scrollIntoView({behavior:'smooth',block:'center'}); }, 150);
+  }
+}
+
+function arcSave(idx) {
+  const body = document.getElementById(`arc-body-${idx}`);
+  const arc  = loadArchive(), rec = arc[idx];
+  body.querySelectorAll('textarea.arc-fi').forEach(ta => { rec[ta.dataset.field] = ta.value; });
+  rec._edited = new Date().toISOString();
+  arc[idx] = rec; saveArchive(arc);
+  body.querySelectorAll('[data-idx].arc-view-field').forEach(el => { el.textContent = rec[el.dataset.field]||''; });
+  body.classList.remove('arc-edit-mode'); body.classList.add('arc-view-mode');
+  document.getElementById(`arc-editbtn-${idx}`).textContent = '✏️ 编辑';
+  document.getElementById(`arc-savebtn-${idx}`).classList.add('hidden');
+  toast('修改已保存', 'ok');
+}
+
+function arcDelPrompt(idx) { pendingDelId = idx; openDialog('delDialog'); }
+function confirmDelete() {
+  if (pendingDelId === null) return;
+  const arc = loadArchive();
+  arc.splice(pendingDelId, 1);
+  saveArchive(arc);
+  closeDialog('delDialog');
+  renderArchive();
+  toast('记录已删除', 'ok');
+  pendingDelId = null;
+}
+
+function arcExport(idx) {
+  const arc = loadArchive(), rec = arc[idx];
+  doExport(buildMarkdown(rec), 'arcExportTA', 'arcExportSheet');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   V5: WEEKLY ANALYTICS PANEL
+   Renders pure JS/HTML — no external libraries
+══════════════════════════════════════════════════════════════ */
+function renderAnalytics() {
+  const panel = document.getElementById('arcStats');
+  const arc   = loadArchive();
+
+  if (arc.length === 0) {
+    panel.innerHTML = `<div class="no-data-msg">暂无封存记录。<br>完成首次封存后，此处将展示数据轨迹。</div>`;
+    return;
+  }
+
+  // Filter records by selected range
+  const now     = new Date();
+  const cutoff  = new Date(now - analyticsRange * 86400000);
+  const inRange = arc.filter(r => new Date(r._ts||0) >= cutoff);
+  const n       = inRange.length;
+
+  // ── Streak: consecutive days with a record ──
+  let streak = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; i < arc.length; i++) {
+    const d = new Date(arc[i]._ts||0); d.setHours(0,0,0,0);
+    const diff = Math.round((today - d) / 86400000);
+    if (diff === streak) streak++;
+    else if (diff === streak + 1) { streak++; }
+    else break;
+  }
+
+  // ── Attribution distribution ──
+  const attrCounts = { Inertia:0, Strategy:0, Energy:0, External:0, System:0 };
+  let attrTotal = 0;
+  inRange.forEach(r => {
+    (r.attribution||[]).forEach(a => { if (attrCounts[a]!==undefined) { attrCounts[a]++; attrTotal++; } });
+  });
+
+  // ── Low-energy usage ──
+  const leCount = inRange.filter(r => r.isLowEnergy).length;
+  const lePct   = n ? Math.round(leCount / n * 100) : 0;
+
+  // ── Q4 valid streak (consecutive records with non-empty Q4) ──
+  let q4Streak = 0;
+  for (const r of arc) { if ((r.q4_cmd||'').trim().length > 0) q4Streak++; else break; }
+
+  // ── Build HTML ──
+  const rangeBar = `
+    <div class="range-seg">
+      <button class="range-btn ${analyticsRange===7?'active':''}"  onclick="setAnalyticsRange(7)">近 7 天</button>
+      <button class="range-btn ${analyticsRange===30?'active':''}" onclick="setAnalyticsRange(30)">近 30 天</button>
+    </div>`;
+
+  // Facts grid
+  const factsHtml = `
+    <div class="stat-card">
+      <div class="stat-card-title">数据轨迹确认</div>
+      ${rangeBar}
+      <div class="facts-grid">
+        <div class="fact-cell">
+          <div><span class="fact-num">${q4Streak}</span><span class="fact-unit">天</span></div>
+          <div class="fact-desc">连续 Q4 闭环记录</div>
+        </div>
+        <div class="fact-cell">
+          <div><span class="fact-num">${n}</span><span class="fact-unit">条</span></div>
+          <div class="fact-desc">区间内封存记录</div>
+        </div>
+        <div class="fact-cell">
+          <div><span class="fact-num">${lePct}</span><span class="fact-unit">%</span></div>
+          <div class="fact-desc">低能量模式占比</div>
+        </div>
+        <div class="fact-cell">
+          <div><span class="fact-num">${arc.length}</span><span class="fact-unit">条</span></div>
+          <div class="fact-desc">历史总记录数</div>
+        </div>
+      </div>
+    </div>`;
+
+  // Attribution bar chart
+  let attrRows = '';
+  const attrOrder = ['Inertia','Strategy','Energy','External','System'];
+  if (attrTotal > 0) {
+    attrRows = attrOrder.map(key => {
+      const count = attrCounts[key];
+      const pct   = Math.round(count / attrTotal * 100);
+      const width = pct;
+      return `
+        <div class="stat-row">
+          <div class="stat-row-label">${ATTR_LABELS[key].split('·')[0].trim()}</div>
+          <div class="stat-bar-wrap"><div class="stat-bar ${ATTR_COLORS[key]}" style="width:${width}%"></div></div>
+          <div class="stat-pct">${pct}%</div>
+        </div>`;
+    }).join('');
+  }
+
+  const attrHtml = `
+    <div class="stat-card">
+      <div class="stat-card-title">偏差归因分布 · ${analyticsRange}天</div>
+      ${attrTotal > 0
+        ? attrRows
+        : `<div class="no-data-msg" style="padding:16px 0 8px">该区间内暂无归因标签数据。<br>在 Q2 中选择归因标签后封存即可记录。</div>`}
+    </div>`;
+
+  panel.innerHTML = factsHtml + attrHtml;
+}
+
+function setAnalyticsRange(days) {
+  analyticsRange = days;
+  renderAnalytics();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   EXPORT & MARKDOWN
+══════════════════════════════════════════════════════════════ */
+function buildMarkdown(rec) {
+  const dt = parseArcDate(rec._ts);
+  const v  = f => (rec[f]||'（未填写）').trim();
+  const attrLine = (rec.attribution||[]).length
+    ? `\n**偏差归因**: ${(rec.attribution||[]).map(a => ATTR_LABELS[a]||a).join(' · ')}\n` : '';
+  const leLine = rec.isLowEnergy ? '\n> 🟢 低能量模式记录\n' : '';
+
+  return `# 4540 电商进化模型 · 每日复盘
+> ${dt.full} ${dt.wday}${leLine}
+---
+
+## Q1 · 微观账本与时间审计
+
+**今日支出**
+${v('q1_spend')}
+
+**剩余本金**
+${v('q1_capital')}
+
+**高效工时**
+${v('q1_work')}
+
+**黑洞时间**
+${v('q1_hole')}
+
+---
+
+## Q2 · 痛苦诊断与补丁原则
+${attrLine}
+**今日卡壳痛点**
+${v('q2_pain')}
+
+**下不为例的硬性原则**
+${v('q2_rule')}
+
+---
+
+## Q3 · 45岁资产对齐校验
+
+**45岁自由愿景核对**
+${v('q3_vision')}
+
+**今日动作与资产机器校验**
+${v('q3_align')}
+
+---
+
+## Q4 · 明天唯一核心动作
+
+**明日闭环指令**
+${v('q4_cmd')}
+
+---
+*4540 电商进化模型 · EVOLUTION LOGBOOK*`;
+}
+
+function exportToday() {
+  const obj = { _ts: new Date().toISOString(), attribution: getSelectedAttrs(), isLowEnergy: lowEnergyMode };
+  FIELDS.forEach(id => { const el = document.getElementById(id); obj[id] = el ? el.value : ''; });
+  doExport(buildMarkdown(obj), 'exportTA', 'exportSheet');
+}
+
+async function doExport(txt, taId, sheetId) {
+  let copied = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(txt); copied = true; } catch(e) {}
+  }
+  if (!copied) {
+    try {
+      const tmp = document.createElement('textarea');
+      tmp.value = txt; tmp.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+      document.body.appendChild(tmp); tmp.focus(); tmp.select();
+      copied = document.execCommand('copy');
+      document.body.removeChild(tmp);
+    } catch(e) {}
+  }
+  if (copied) { toast('已复制到剪贴板', 'ok'); }
+  else { document.getElementById(taId).value = txt; openSheet(sheetId); }
+}
+
+function retryCopy(taId, sheetId) {
+  const ta = document.getElementById(taId);
+  ta.select();
+  try {
+    if (document.execCommand('copy')) { toast('复制成功', 'ok'); closeSheet(sheetId); return; }
+  } catch(e) {}
+  toast('请手动长按文本框全选复制', 'err');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DIALOG / SHEET / TOAST
+══════════════════════════════════════════════════════════════ */
+function openDialog(id)  { document.getElementById(id).classList.add('open'); }
+function closeDialog(id) { document.getElementById(id).classList.remove('open'); }
+function openSheet(id)   { document.getElementById(id).classList.add('open'); }
+function closeSheet(id)  { document.getElementById(id).classList.remove('open'); }
+function bgClick(e, id)  { if (e.target===document.getElementById(id)) { closeDialog(id); closeSheet(id); } }
+
+let toastTid = null;
+function toast(msg, type='', dur=2800) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className   = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(toastTid);
+  toastTid = setTimeout(() => el.classList.remove('show'), dur);
+}
+
+/* ── Keyboard avoid ── */
+document.addEventListener('focusin', e => {
+  if (e.target.tagName==='TEXTAREA' || e.target.tagName==='INPUT') {
+    setTimeout(() => e.target.scrollIntoView({behavior:'smooth', block:'center'}), 300);
+  }
+});
+
+/* ── Util ── */
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+
+</body>
+</html>
